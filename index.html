@@ -71,6 +71,35 @@
       transform: scale(0.95);
       background-color: #ff1744;
     }
+    .epic-fail-btn {
+      grid-column: 1 / -1;
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffb300,
+        #ffb300 14px,
+        #1a1a1a 14px,
+        #1a1a1a 28px
+      );
+      color: #ffffff;
+      text-shadow: 0 2px 6px #000000, 0 0 10px #000000;
+      border: 3px solid #ffd54f;
+      box-shadow: 0 0 20px rgba(255, 179, 0, 0.45);
+      font-size: 1.45rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 26px 16px;
+    }
+    .epic-fail-btn:active {
+      animation: failShake 0.35s ease-in-out;
+      box-shadow: 0 0 30px rgba(255, 213, 79, 0.9);
+    }
+    @keyframes failShake {
+      0%, 100% { transform: translateX(0) rotate(0deg) scale(0.96); }
+      20% { transform: translateX(-8px) rotate(-2deg) scale(0.96); }
+      40% { transform: translateX(8px) rotate(2deg) scale(0.96); }
+      60% { transform: translateX(-6px) rotate(-1deg) scale(0.96); }
+      80% { transform: translateX(6px) rotate(1deg) scale(0.96); }
+    }
     .stop-btn {
       margin-top: 24px;
       width: 100%;
@@ -98,11 +127,14 @@
     <button onclick="spelaLjud('ljud/universfield-man-pain-scream-02-567205.mp3')">
       😱 Skrik
     </button>
-    <button onclick="spelaLjud('ljud/wings_of_freedom-bomb-explosion-469038.mp3')">
+    <button onclick="spelaLjud('ljud/explosion.mp3')">
       💥 Explosion
     </button>
     <button onclick="spelaLjud('ljud/chiiri-firebreath-1-296183.mp3')">
       🔥 Eldkastare
+    </button>
+    <button class="epic-fail-btn" onclick="spelaLjud('ljud/ejah_music-epic-fail-413769.mp3')">
+      💀 EPIC FAIL! 🎲
     </button>
   </div>
 
