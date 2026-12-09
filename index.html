@@ -44,6 +44,17 @@
       transform: scale(0.95);
       background-color: #ff1744;
     }
+    .stop-btn {
+      margin-top: 24px;
+      width: 100%;
+      max-width: 600px;
+      padding: 18px 16px;
+      background-color: #263238;
+      border-color: #78909c;
+    }
+    .stop-btn:active {
+      background-color: #455a64;
+    }
   </style>
 </head>
 <body>
@@ -51,15 +62,34 @@
   <h1>Tabletop Soundboard</h1>
 
   <div class="grid">
-    <button onclick="spelaLjud('universfield-man-pain-scream-02-567205.mp3')">
+    <button onclick="spelaLjud('ljud/universfield-man-pain-scream-02-567205.mp3')">
       😱 Skrik
     </button>
   </div>
 
+  <button class="stop-btn" onclick="stoppaAllaLjud()">
+    ⏹ Stoppa alla ljud
+  </button>
+
   <script>
+    const aktivaLjud = [];
+
     function spelaLjud(filnamn) {
       const ljud = new Audio(filnamn);
+      aktivaLjud.push(ljud);
+      ljud.addEventListener('ended', () => {
+        const index = aktivaLjud.indexOf(ljud);
+        if (index > -1) aktivaLjud.splice(index, 1);
+      });
       ljud.play();
+    }
+
+    function stoppaAllaLjud() {
+      while (aktivaLjud.length > 0) {
+        const ljud = aktivaLjud.pop();
+        ljud.pause();
+        ljud.currentTime = 0;
+      }
     }
   </script>
 
