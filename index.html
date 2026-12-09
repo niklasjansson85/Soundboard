@@ -16,10 +16,37 @@
       margin: 0;
     }
     h1 {
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       letter-spacing: 2px;
       text-transform: uppercase;
       font-size: 1.5rem;
+    }
+    .volume-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 600px;
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+    }
+    .volume-box label {
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .volume-box input[type="range"] {
+      flex: 1;
+      accent-color: #ff5252;
+      cursor: pointer;
+    }
+    .volume-value {
+      min-width: 44px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
     }
     .grid {
       display: grid;
@@ -61,9 +88,18 @@
 
   <h1>Tabletop Soundboard</h1>
 
+  <div class="volume-box">
+    <label for="volym">🔊 Volym</label>
+    <input id="volym" type="range" min="0" max="100" value="80" oninput="andraVolym(this.value)">
+    <span id="volym-varde" class="volume-value">80%</span>
+  </div>
+
   <div class="grid">
     <button onclick="spelaLjud('ljud/universfield-man-pain-scream-02-567205.mp3')">
       😱 Skrik
+    </button>
+    <button onclick="spelaLjud('ljud/explosion.mp3')">
+      💥 Explosion
     </button>
   </div>
 
@@ -73,15 +109,25 @@
 
   <script>
     const aktivaLjud = [];
+    let aktuellVolym = 0.8;
 
     function spelaLjud(filnamn) {
       const ljud = new Audio(filnamn);
+      ljud.volume = aktuellVolym;
       aktivaLjud.push(ljud);
       ljud.addEventListener('ended', () => {
         const index = aktivaLjud.indexOf(ljud);
         if (index > -1) aktivaLjud.splice(index, 1);
       });
       ljud.play();
+    }
+
+    function andraVolym(varde) {
+      aktuellVolym = Number(varde) / 100;
+      document.getElementById('volym-varde').textContent = `${varde}%`;
+      aktivaLjud.forEach((ljud) => {
+        ljud.volume = aktuellVolym;
+      });
     }
 
     function stoppaAllaLjud() {
